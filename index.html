@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Syed Zeeshan Muneer portfolio</title>
+<meta name="claude:search" content="A personal portfolio website for a full stack React, React Native and Spring Boot developer. Visitors browse detailed case studies with real screenshots, illustrated screens and a gallery of mobile phone screens, a system architecture diagram, an experience timeline, skills and contact details. It has a sky-blue hero with stacked browser windows showing his products, then alternating case-study sections. Also called a developer portfolio, personal site or online resume.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--soft:light-dark(#4a5b72,#a9bbd0);
+--sky:light-dark(#4fb3e8,#123a5c);--skyink:light-dark(#0c1d33,#eaf5ff);--org:#ff7a1a;--navy:#10223a;
+--card:light-dark(#f1f7fc,#10213a);--line:light-dark(#d5e5f2,#22395a);--glass:light-dark(rgba(255,255,255,.28),rgba(255,255,255,.08))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,sans-serif;line-height:1.06;margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:20;background:var(--sky);color:var(--skyink);padding:10px max(5vw,16px);border-bottom:1px solid var(--glass)}
+nav .wrap{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+nav .me{display:flex;align-items:center;gap:10px;font-family:Outfit,sans-serif;font-weight:700;font-size:18px;text-decoration:none}
+nav .me img{width:34px;height:34px;border-radius:50%;object-fit:cover;border:2px solid #fff}
+nav .links{display:flex;gap:2px;flex-wrap:wrap}
+nav .links a{text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:500;font-size:15px}
+nav .links a:hover,nav .links a:focus-visible{background:var(--glass);outline:none}
+
+/* hero */
+.hero{background:var(--sky);color:var(--skyink);padding-top:clamp(28px,4vw,56px);padding-bottom:clamp(40px,6vw,80px);position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,4vw,60px);align-items:center;position:relative}
+.hello{display:inline-flex;align-items:center;gap:10px;background:var(--glass);border-radius:999px;padding:6px 14px 6px 6px;font-weight:500;font-size:15px;margin-bottom:18px}
+.hello img{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.hello i{width:9px;height:9px;border-radius:50%;background:#1bd16a;display:inline-block;box-shadow:0 0 0 3px rgba(27,209,106,.25)}
+.hero h1{font-size:clamp(40px,6vw,68px);font-weight:800;letter-spacing:-.02em}
+.hero .sub{font-family:Outfit,sans-serif;font-size:clamp(19px,2.2vw,25px);font-weight:600;margin:14px 0 16px}
+.hero p{max-width:56ch;margin:0 0 24px;font-size:17px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid currentColor;font-size:15px;background:transparent;color:inherit;cursor:pointer;font-family:inherit}
+.btn.main{background:var(--org);border-color:var(--org);color:#10223a}
+.btn:focus-visible,.gbtn:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.stack{position:relative;aspect-ratio:1.18;min-height:300px}
+.win{position:absolute;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 30px 60px -20px rgba(8,22,40,.45),0 0 0 1px rgba(16,34,58,.08)}
+.win .bar{height:26px;background:#eef3f8;display:flex;align-items:center;gap:6px;padding:0 10px}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:#c7d3df;display:block}
+.win .bar i:first-child{background:#ff6b5f}.win .bar i:nth-child(2){background:#ffbd2e}.win .bar i:nth-child(3){background:#28c840}
+.win .bar span{margin-left:8px;font-size:11px;color:#5b6b80;background:#fff;border-radius:6px;padding:1px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.w1{left:0;top:4%;width:74%;transform:rotate(-2deg)}
+.w2{right:0;top:30%;width:72%;transform:rotate(2.5deg)}
+.phone-mini{position:absolute;left:6%;bottom:0;width:23%;transform:rotate(-6deg);filter:drop-shadow(0 24px 30px rgba(8,22,40,.4))}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:30px;max-width:620px}
+.facts div{background:var(--glass);border-radius:14px;padding:12px 14px}
+.facts b{display:block;font-family:Outfit,sans-serif;font-size:clamp(24px,3vw,32px);line-height:1.05}
+.facts span{font-size:13px;display:block}
+
+/* sections */
+h2{font-size:clamp(32px,4.4vw,48px);font-weight:700;letter-spacing:-.01em;margin-bottom:12px}
+.lead{color:var(--soft);max-width:62ch;margin:0 0 32px;font-size:17px}
+.alt{background:var(--card)}
+.toc{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px;margin-bottom:8px}
+.toc a{flex:none;text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:10px 16px;font-weight:600;font-size:14px;background:var(--bg)}
+.toc a:hover,.toc a:focus-visible{border-color:var(--org);outline:none}
+
+/* case study */
+.case{padding-block:clamp(40px,6vw,84px);border-top:1px solid var(--line)}
+.case:first-of-type{border-top:0}
+.chead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.tags span{font-size:13px;font-weight:600;padding:4px 11px;border-radius:999px;background:var(--card);color:var(--soft);border:1px solid var(--line)}
+.tags .hot{background:var(--org);border-color:var(--org);color:#10223a}
+.case h3{font-size:clamp(28px,3.6vw,42px);font-weight:700;max-width:22ch}
+.case .sum{color:var(--soft);font-size:17px;max-width:68ch;margin:12px 0 0}
+.live{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border-radius:999px;background:var(--navy);color:#fff;font-weight:600;text-decoration:none;font-size:15px}
+.live i{width:8px;height:8px;border-radius:50%;background:#1bd16a}
+.cbody{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,3.5vw,48px);align-items:start}
+.case.flip .cbody{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}
+.case.flip .gal{order:2}
+.detail h4{font-size:15px;color:var(--soft);font-family:Inter,sans-serif;font-weight:600;margin:18px 0 8px}
+.detail h4:first-child{margin-top:0}
+.detail ul{margin:0;padding-left:0;list-style:none}
+.detail li{padding:7px 0 7px 26px;position:relative;border-bottom:1px solid var(--line)}
+.detail li:last-child{border-bottom:0}
+.detail li::before{content:"";position:absolute;left:4px;top:15px;width:10px;height:10px;border-radius:3px;background:var(--org)}
+.role{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.role b{display:block;font-family:Outfit,sans-serif;font-size:17px;margin-bottom:4px}
+.tech{display:flex;flex-wrap:wrap;gap:6px}
+.tech span{font-size:13px;padding:4px 10px;border-radius:8px;background:var(--card);border:1px solid var(--line)}
+
+/* gallery */
+.gal{position:relative}
+.track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:16px}
+.track::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;margin:0}
+.slide figcaption{font-size:14px;color:var(--soft);margin-top:10px}
+.frame{border-radius:14px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 24px 50px -28px rgba(8,22,40,.45)}
+.frame .bar{height:28px;background:#eef3f8;display:flex;align-items:center;gap:6px;padding:0 12px}
+.frame .bar i{width:10px;height:10px;border-radius:50%;background:#c7d3df}
+.frame .bar i:first-child{background:#ff6b5f}.frame .bar i:nth-child(2){background:#ffbd2e}.frame .bar i:nth-child(3){background:#28c840}
+.frame .bar span{margin-left:8px;font-size:12px;color:#5b6b80;background:#fff;border-radius:6px;padding:1px 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.art{background:linear-gradient(160deg,#dff1fc,#bfe3f7);border-radius:14px;border:1px solid var(--line);padding:clamp(14px,3vw,28px)}
+.art svg{width:100%;height:auto;display:block}
+.gnav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px}
+.gbtns{display:flex;gap:8px}
+.gbtn{width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--bg);color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center}
+.gbtn:hover{border-color:var(--org)}
+.dots{display:flex;gap:6px}
+.dots i{width:8px;height:8px;border-radius:999px;background:var(--line);transition:width .2s}
+.dots i.on{width:22px;background:var(--org)}
+.note{font-size:13px;color:var(--soft)}
+
+/* architecture */
+.arch{margin-top:clamp(28px,4vw,48px);background:var(--navy);color:#eaf5ff;border-radius:22px;padding:clamp(20px,3.5vw,40px)}
+.arch h4{font-size:clamp(22px,2.6vw,28px);margin-bottom:6px}
+.arch p{color:#a9c3dc;margin:0 0 22px;max-width:70ch}
+.flow{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1.3fr) auto minmax(0,1fr);gap:12px;align-items:center}
+.node{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:14px}
+.node b{display:block;font-family:Outfit,sans-serif;font-size:17px}
+.node small{color:#a9c3dc;font-size:13px;display:block}
+.node.core{background:#4fb3e8;color:#0c1d33;border-color:#4fb3e8}
+.node.core small{color:#173455}
+.col{display:grid;gap:10px}
+.arrow{color:#ff7a1a;font-size:26px;text-align:center;font-weight:700}
+.mods{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mods span{font-size:12px;padding:3px 8px;border-radius:6px;background:rgba(12,29,51,.18)}
+.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:20px}
+.nums div{border-top:2px solid #ff7a1a;padding-top:10px}
+.nums b{font-family:Outfit,sans-serif;font-size:clamp(26px,3vw,36px);display:block;line-height:1.05}
+.nums span{color:#a9c3dc;font-size:14px}
+
+/* migration */
+.mig{display:grid;gap:12px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 40px minmax(0,1fr);align-items:center;gap:8px}
+.mrow div{border-radius:12px;padding:12px 14px;font-weight:600}
+.mrow .old{background:var(--bg);border:1px dashed var(--line);color:var(--soft)}
+.mrow .new{background:var(--navy);color:#fff}
+.mrow small{display:block;font-weight:400;font-size:12px;opacity:.75}
+.mrow .to{color:var(--org);font-weight:800;text-align:center;font-size:22px}
+
+/* experience */
+.tl{position:relative;padding-left:28px}
+.tl::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.job{position:relative;padding:0 0 30px}
+.job::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--org)}
+.job .when{font-weight:600;color:var(--soft);font-size:14px}
+.job h3{font-size:22px;margin-top:2px}
+.job .co{font-weight:500;margin:4px 0 8px}
+.job ul{margin:0;padding-left:18px;color:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px)}
+.skills{display:grid;gap:14px}
+.sk{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--bg)}
+.sk h3{font-size:18px;margin-bottom:10px}
+.sk .tech span{background:var(--card)}
+.aibox{margin-top:14px;background:var(--org);color:#10223a;border-radius:16px;padding:18px 20px}
+.aibox h3{font-size:19px;margin-bottom:6px}
+.aibox p{margin:0}
+
+/* contact */
+.contact{background:var(--sky);color:var(--skyink)}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:28px;align-items:center}
+.contact h2{font-size:clamp(34px,5vw,56px)}
+.contact p{max-width:52ch;font-size:17px;margin:0}
+.crow{display:flex;flex-direction:column;gap:12px}
+.item{background:var(--glass);border-radius:16px;padding:16px 18px;display:flex;flex-direction:column;text-decoration:none}
+.item small{font-size:13px;opacity:.85}
+.item b{font-size:18px;overflow-wrap:anywhere}
+.copy{align-self:flex-start;margin-top:8px;min-height:44px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);text-align:center}
+
+
+/* mobile case study */
+.dark{background:#0d1b2e;color:#eaf5ff}
+.dark .case{border-top:0}
+.dark .sum,.dark .detail h4,.dark .note{color:#a9c3dc}
+.dark .tags span{background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.14);color:#cfe0ee}
+.dark .tags .hot{background:#10b981;border-color:#10b981;color:#06281c}
+.dark .role{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.dark .detail li{border-color:rgba(255,255,255,.12)}
+.dark .detail li::before{background:#10b981}
+.dark .tech span{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)}
+.dark .gbtn{background:#0d1b2e;color:#eaf5ff;border-color:rgba(255,255,255,.2)}
+.dark .dots i{background:rgba(255,255,255,.2)}.dark .dots i.on{background:#10b981}
+.phones{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px 4px 10px}
+.phones::-webkit-scrollbar{display:none}
+.pw{flex:0 0 auto;scroll-snap-align:start;margin:0;width:236px}
+.pw figcaption{font-size:14px;color:#a9c3dc;margin-top:12px}
+.ph{background:#05101f;border-radius:40px;padding:9px;box-shadow:0 30px 60px -24px rgba(0,0,0,.7),inset 0 0 0 2px #2a3a52}
+.scr{background:#f9fafb;border-radius:32px;height:470px;overflow:hidden;display:flex;flex-direction:column;color:#111827;font:12px/1.35 Inter,sans-serif;position:relative}
+.sb{display:flex;justify-content:space-between;padding:9px 20px 4px;font-size:11px;font-weight:600}
+.isl{position:absolute;top:8px;left:50%;transform:translateX(-50%);width:70px;height:20px;border-radius:12px;background:#05101f}
+.ah{padding:6px 14px 8px;display:flex;justify-content:space-between;align-items:center}
+.ah b{font-family:Outfit,sans-serif;font-size:17px}
+.ah small{display:block;color:#6b7280;font-size:11px}
+.av{width:28px;height:28px;border-radius:50%;background:#d1fae5;color:#047857;display:grid;place-items:center;font-weight:700;font-size:11px}
+.bd{flex:1;padding:0 12px;display:flex;flex-direction:column;gap:9px;overflow:hidden}
+.hc{height:132px;border-radius:16px;background-size:cover;background-position:center;position:relative;overflow:hidden;flex:none}
+.hc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.65))}
+.hc span{position:absolute;left:12px;bottom:18px;z-index:1;color:#fff;font-family:Outfit,sans-serif;font-weight:700;font-size:16px;line-height:1.05}
+.hc i{position:absolute;bottom:8px;left:12px;z-index:1;display:flex;gap:4px}
+.hc i em{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.5)}
+.hc i em:first-child{width:16px;background:#fff}
+.sec{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:13px}
+.sec a{color:#059669;font-size:11px;text-decoration:none;font-weight:600}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chips span{padding:5px 9px;border-radius:9px;background:#d1fae5;color:#047857;font-weight:600;font-size:11px}
+.crt{display:flex;gap:9px;background:#fff;border-radius:14px;padding:7px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.crt div:first-child{width:56px;height:56px;border-radius:10px;background-size:cover;background-position:center;flex:none}
+.crt b{display:block;font-size:12.5px}.crt small{color:#6b7280;font-size:11px}
+.crt .pr{color:#059669;font-weight:700;font-size:12px;margin-top:3px;display:block}
+.dates{display:flex;gap:6px}
+.dates span{flex:1;text-align:center;padding:6px 0;border-radius:10px;background:#fff;border:1px solid #e5e7eb;font-size:10px;color:#6b7280}
+.dates span b{display:block;font-size:14px;color:#111827}
+.dates .on{background:#059669;border-color:#059669;color:#d1fae5}.dates .on b{color:#fff}
+.slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.slots span{padding:8px 0;text-align:center;border-radius:9px;font-weight:600;font-size:11px;background:#fff;border:1px solid #d1fae5;color:#047857}
+.slots .bk{background:#f3f4f6;border-color:#f3f4f6;color:#9ca3af;text-decoration:line-through}
+.slots .sel{background:#059669;border-color:#059669;color:#fff}
+.lg{display:flex;gap:10px;font-size:10px;color:#6b7280}
+.lg i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+.cardw{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.row{display:flex;justify-content:space-between;padding:3px 0;font-size:11.5px}
+.row.t{border-top:1px dashed #e5e7eb;margin-top:4px;padding-top:7px;font-weight:700;font-size:13px}
+.disc{color:#059669;font-weight:600}
+.inp{display:flex;justify-content:space-between;align-items:center;border:1px solid #e5e7eb;border-radius:10px;padding:7px 9px;background:#fff;font-size:11px}
+.inp .ok{background:#d1fae5;color:#047857;border-radius:6px;padding:2px 6px;font-weight:700;font-size:10px}
+.pm{display:flex;align-items:center;gap:8px;border:1.5px solid #e5e7eb;border-radius:10px;padding:8px 9px;background:#fff;font-size:11.5px;font-weight:600}
+.pm.on{border-color:#059669;background:#ecfdf5}
+.pm i{width:14px;height:14px;border-radius:50%;border:2px solid #9ca3af;flex:none}
+.pm.on i{border:4px solid #059669}
+.pm small{display:block;font-weight:400;color:#6b7280;font-size:10px}
+.cta2{margin-top:auto;background:#059669;color:#fff;text-align:center;border-radius:12px;padding:11px;font-weight:700;font-size:13px}
+.seg{display:flex;background:#e5e7eb;border-radius:10px;padding:3px}
+.seg span{flex:1;text-align:center;padding:6px;border-radius:8px;font-weight:600;font-size:11px;color:#6b7280}
+.seg .on{background:#fff;color:#111827}
+.bkc{background:#fff;border-radius:14px;padding:10px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.bkc .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.bkc b{font-size:12.5px}
+.st1{font-size:10px;font-weight:700;border-radius:6px;padding:2px 7px;background:#dcfce7;color:#15803d}
+.st2{font-size:10px;font-weight:700;border-radius:6px;padding:2px 7px;background:#fef3c7;color:#b45309}
+.bkc small{color:#6b7280;font-size:11px;display:block}
+.acts{display:flex;gap:6px;margin-top:8px}
+.acts span{flex:1;text-align:center;border-radius:8px;padding:6px;font-weight:600;font-size:11px;border:1px solid #d1fae5;color:#047857}
+.acts .rd{border-color:#fee2e2;color:#dc2626}
+.kp{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.kp div{background:#fff;border-radius:12px;padding:8px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.kp small{color:#6b7280;font-size:10px;display:block}.kp b{font-size:16px;font-family:Outfit,sans-serif}
+.mn{background:#fff;border-radius:14px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.mn div{display:flex;align-items:center;gap:9px;padding:8px 10px;border-bottom:1px solid #f3f4f6;font-size:12px;font-weight:500}
+.mn div:last-child{border-bottom:0}
+.mn i{width:22px;height:22px;border-radius:7px;background:#d1fae5;flex:none}
+.mn div::after{content:"›";margin-left:auto;color:#9ca3af;font-size:15px}
+.wk{background:#059669;color:#fff;border-radius:14px;padding:10px;display:flex;justify-content:space-between;align-items:center;font-weight:700}
+.wk small{display:block;font-weight:400;color:#d1fae5;font-size:10.5px}
+.tb{display:flex;justify-content:space-around;border-top:1px solid #e5e7eb;background:#fff;padding:7px 4px 14px}
+.tb span{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:9.5px;color:#9ca3af;font-weight:600}
+.tb span i{width:18px;height:18px;border-radius:6px;background:#e5e7eb}
+.tb .on{color:#059669}.tb .on i{background:#059669}
+
+@media(max-width:900px){.hero .wrap,.cbody,.case.flip .cbody,.contact .wrap,.two{grid-template-columns:minmax(0,1fr)}.case.flip .gal{order:0}.flow{grid-template-columns:minmax(0,1fr)}.arrow{transform:rotate(90deg)}.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.stack{min-height:240px}.mrow{grid-template-columns:minmax(0,1fr)}.mrow .to{transform:rotate(90deg)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.dots i{transition:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><a class="me" href="#top"><img src="photo.jpg" alt="">Zeeshan Muneer</a><div class="links"><a href="#work">Work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<header class="hero band" id="top">
+<div class="wrap">
+<div>
+<div class="hello"><img src="photo.jpg" alt="Portrait of Syed Zeeshan Muneer"><i></i>Open to remote work</div>
+<h1>Syed Zeeshan Muneer</h1>
+<div class="sub">Full Stack Developer · React · React Native · Spring Boot</div>
+<p>I build complete products: the React web app, the React Native mobile app and the Spring Boot or Node.js API behind them. From a live expo platform to a court-booking system and college-wide portals, I take products from the first screen to production.</p>
+<div class="cta"><a class="btn main" href="#work">View my work</a><a class="btn" href="#contact">Contact me</a></div>
+<div class="facts">
+<div><b>4+</b><span>years with React</span></div>
+<div><b>6</b><span>products built or extended</span></div>
+<div><b>3</b><span>platforms: web, mobile, API</span></div>
+<div><b>100+</b><span>components modernized</span></div>
+</div>
+</div>
+<div class="stack" aria-hidden="true">
+<div class="win w1"><div class="bar"><i></i><i></i><i></i><span>pakplas-expo.com.pk</span></div><img src="pakplas-home.jpg" alt=""></div>
+<div class="win w2"><div class="bar"><i></i><i></i><i></i><span>Padel Court booking</span></div><img src="padel-home.jpg" alt=""></div>
+<svg class="phone-mini" viewBox="0 0 120 240"><rect x="2" y="2" width="116" height="236" rx="20" fill="#10223a"/><rect x="9" y="14" width="102" height="212" rx="13" fill="#fff"/><rect x="44" y="6" width="32" height="4" rx="2" fill="#2b4566"/><text x="18" y="36" font-family="Outfit,sans-serif" font-size="11" font-weight="700" fill="#10223a">Book a court</text><g fill="#4fb3e8"><rect x="18" y="46" width="24" height="18" rx="4"/><rect x="78" y="46" width="24" height="18" rx="4"/><rect x="18" y="90" width="24" height="18" rx="4"/><rect x="78" y="90" width="24" height="18" rx="4"/><rect x="48" y="112" width="24" height="18" rx="4"/></g><g fill="#e3eef7"><rect x="48" y="46" width="24" height="18" rx="4"/><rect x="18" y="68" width="24" height="18" rx="4"/><rect x="78" y="68" width="24" height="18" rx="4"/><rect x="48" y="90" width="24" height="18" rx="4"/><rect x="18" y="112" width="24" height="18" rx="4"/><rect x="78" y="112" width="24" height="18" rx="4"/></g><rect x="48" y="68" width="24" height="18" rx="4" fill="#ff7a1a"/><rect x="18" y="146" width="84" height="40" rx="8" fill="#f1f7fc"/><rect x="26" y="156" width="44" height="6" rx="3" fill="#10223a"/><rect x="26" y="168" width="60" height="6" rx="3" fill="#a9bbd0"/><rect x="18" y="198" width="84" height="18" rx="9" fill="#ff7a1a"/></svg>
+</div>
+</div>
+</header>
+
+<main id="work">
+<section class="band" style="padding-bottom:0">
+<div class="wrap">
+<h2>Selected work</h2>
+<p class="lead">Each project below shows what the product does, what I built, and the stack behind it. Screens marked as illustrations are drawn from the real app where the live system can't be shown publicly.</p>
+<div class="toc"><a href="#padel">Padel Court platform</a><a href="#padel-app">Padel Court mobile app</a><a href="#pakplas">PAKPLAS 2027</a><a href="#admin">UCL Admin Portal</a><a href="#lms">LMS Student Portal</a><a href="#nucleus">Nucleus app</a></div>
+</div>
+</section>
+
+<!-- PADEL -->
+<section class="band" style="padding-block:0">
+<div class="wrap">
+<article class="case" id="padel">
+<div class="chead"><div>
+<div class="tags"><span class="hot">Full stack · web, mobile and API</span><span>Universal College Lahore</span><span>2026</span></div>
+<h3>Padel Court booking platform</h3>
+<p class="sum">A complete court-booking product for the college's padel facility: a public booking website, an iOS and Android app, an admin back office and the Spring Boot API that runs all of it. I designed and built every layer. The mobile app has its own section <a href="#padel-app">below</a>.</p>
+</div></div>
+<div class="cbody">
+<div class="gal" data-gal>
+<div class="track" tabindex="0" aria-label="Padel Court screens">
+<figure class="slide"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>Padel Court · home</span></div><img src="padel-home.jpg" alt="Padel Court landing page with the headline Book. Play. Repeat." loading="lazy"></div><figcaption>Landing page for players, with instant booking as the main action.</figcaption></figure>
+<figure class="slide"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>Padel Court · sign in</span></div><img src="padel-signin.jpg" alt="Sign in and create account dialog with a court photo" loading="lazy"></div><figcaption>Phone-number sign in and sign up, backed by JWT authentication.</figcaption></figure>
+<figure class="slide"><div class="art">
+<svg viewBox="0 0 640 380" role="img" aria-label="Illustration of the live slot grid where players pick a court and time">
+<rect width="640" height="380" rx="14" fill="#fff"/>
+<text x="28" y="44" font-family="Outfit,sans-serif" font-size="22" font-weight="700" fill="#10223a">Choose a time</text>
+<text x="28" y="68" font-family="Inter,sans-serif" font-size="13" fill="#4a5b72">Court 1 · Saturday</text>
+<g font-family="Inter,sans-serif" font-size="12" font-weight="600" text-anchor="middle">
+<rect x="28" y="88" width="132" height="54" rx="10" fill="#4fb3e8"/><text x="94" y="113" fill="#0c1d33">5:00 PM</text><text x="94" y="130" fill="#0c1d33" font-weight="400">Available</text>
+<rect x="176" y="88" width="132" height="54" rx="10" fill="#e9eef3"/><text x="242" y="113" fill="#8a99ab">6:00 PM</text><text x="242" y="130" fill="#8a99ab" font-weight="400">Booked</text>
+<rect x="324" y="88" width="132" height="54" rx="10" fill="#ff7a1a"/><text x="390" y="113" fill="#10223a">7:00 PM</text><text x="390" y="130" fill="#10223a" font-weight="400">Your pick</text>
+<rect x="472" y="88" width="132" height="54" rx="10" fill="#4fb3e8"/><text x="538" y="113" fill="#0c1d33">8:00 PM</text><text x="538" y="130" fill="#0c1d33" font-weight="400">Available</text>
+<rect x="28" y="156" width="132" height="54" rx="10" fill="#e9eef3"/><text x="94" y="181" fill="#8a99ab">9:00 PM</text><text x="94" y="198" fill="#8a99ab" font-weight="400">Blocked</text>
+<rect x="176" y="156" width="132" height="54" rx="10" fill="#4fb3e8"/><text x="242" y="181" fill="#0c1d33">10:00 PM</text><text x="242" y="198" fill="#0c1d33" font-weight="400">Available</text>
+<rect x="324" y="156" width="132" height="54" rx="10" fill="#4fb3e8"/><text x="390" y="181" fill="#0c1d33">11:00 PM</text><text x="390" y="198" fill="#0c1d33" font-weight="400">Available</text>
+<rect x="472" y="156" width="132" height="54" rx="10" fill="#e9eef3"/><text x="538" y="181" fill="#8a99ab">12:00 AM</text><text x="538" y="198" fill="#8a99ab" font-weight="400">Booked</text>
+</g>
+<rect x="28" y="236" width="576" height="116" rx="12" fill="#f1f7fc"/>
+<text x="48" y="268" font-family="Outfit,sans-serif" font-size="16" font-weight="700" fill="#10223a">Booking summary</text>
+<text x="48" y="294" font-family="Inter,sans-serif" font-size="13" fill="#4a5b72">Court 1 · 7:00 PM · 60 minutes</text>
+<rect x="48" y="310" width="150" height="28" rx="8" fill="#fff" stroke="#d5e5f2"/><text x="60" y="329" font-family="Inter,sans-serif" font-size="12" fill="#4a5b72">Promo code applied</text>
+<rect x="444" y="300" width="140" height="40" rx="20" fill="#10223a"/><text x="514" y="325" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Confirm booking</text>
+</svg></div><figcaption>Illustration of the live slot grid. Availability is checked in real time so two players can never book the same slot.</figcaption></figure>
+<figure class="slide"><div class="art">
+<svg viewBox="0 0 640 380" role="img" aria-label="Illustration of the admin dashboard with revenue chart, occupancy heatmap and booking cards">
+<rect width="640" height="380" rx="14" fill="#fff"/>
+<rect width="130" height="380" rx="14" fill="#10223a"/><rect x="116" width="14" height="380" fill="#10223a"/>
+<g font-family="Inter,sans-serif" font-size="12" fill="#cfe0ee"><text x="20" y="40" font-family="Outfit,sans-serif" font-size="15" font-weight="700" fill="#fff">Admin</text><text x="20" y="80" fill="#ff7a1a" font-weight="600">Dashboard</text><text x="20" y="106">Bookings</text><text x="20" y="132">Calendar</text><text x="20" y="158">Courts</text><text x="20" y="184">Pricing</text><text x="20" y="210">Customers</text><text x="20" y="236">Payments</text><text x="20" y="262">Promos</text><text x="20" y="288">Reviews</text><text x="20" y="314">Reports</text></g>
+<g font-family="Inter,sans-serif"><rect x="150" y="22" width="148" height="66" rx="10" fill="#f1f7fc"/><text x="164" y="46" font-size="12" fill="#4a5b72">Bookings today</text><rect x="164" y="58" width="60" height="16" rx="4" fill="#10223a"/>
+<rect x="312" y="22" width="148" height="66" rx="10" fill="#f1f7fc"/><text x="326" y="46" font-size="12" fill="#4a5b72">Revenue</text><rect x="326" y="58" width="80" height="16" rx="4" fill="#10223a"/>
+<rect x="474" y="22" width="148" height="66" rx="10" fill="#fff3ea"/><text x="488" y="46" font-size="12" fill="#4a5b72">Pending refunds</text><rect x="488" y="58" width="36" height="16" rx="4" fill="#ff7a1a"/></g>
+<rect x="150" y="104" width="280" height="256" rx="10" fill="#f1f7fc"/>
+<text x="164" y="128" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#10223a">Revenue trend</text>
+<path d="M170 320 L210 290 L250 300 L290 250 L330 262 L370 210 L410 180" fill="none" stroke="#4fb3e8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M170 320 L210 290 L250 300 L290 250 L330 262 L370 210 L410 180 L410 340 L170 340Z" fill="#4fb3e8" opacity=".15"/>
+<circle cx="410" cy="180" r="6" fill="#ff7a1a"/>
+<rect x="444" y="104" width="178" height="256" rx="10" fill="#f1f7fc"/>
+<text x="458" y="128" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#10223a">Court occupancy</text>
+<g id="heat"></g>
+</svg></div><figcaption>Illustration of the admin dashboard: revenue analytics, a court occupancy heatmap and quick stats.</figcaption></figure>
+
+</div>
+<div class="gnav"><div class="dots"></div><div class="gbtns"><button class="gbtn" type="button" data-prev aria-label="Previous screen">‹</button><button class="gbtn" type="button" data-next aria-label="Next screen">›</button></div></div>
+</div>
+<div class="detail">
+<div class="role"><b>My role</b>Sole developer across the product: database design, Spring Boot API, React web app and React Native app.</div>
+<h4>For players</h4>
+<ul><li>Live slot grid with real-time availability to stop double bookings</li><li>Checkout with promo codes, card payment or payment-proof upload</li><li>Rescheduling with price-difference handling, cancellations and refund requests</li><li>Open matches, reviews, notifications and profile</li></ul>
+<h4>For staff</h4>
+<ul><li>Dashboard with revenue analytics, occupancy heatmaps and booking trends</li><li>Calendar, courts, venues, opening hours and blocked slots</li><li>Pricing rules by audience, promo codes, refunds and walk-in bookings</li><li>Role-based permissions and PDF and Excel reports</li></ul>
+</div>
+</div>
+
+<div class="arch">
+<h4>How the system fits together</h4>
+<p>One Spring Boot API serves both apps. REST handles the data, a STOMP WebSocket channel pushes booking updates instantly, and the API connects to the college's Nucleus system, email and WhatsApp.</p>
+<div class="flow">
+<div class="col"><div class="node"><b>React web app</b><small>Players and admin panel · Vite, MUI</small></div><div class="node"><b>React Native app</b><small>iOS and Android · Expo Router, Zustand</small></div></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="node core"><b>Spring Boot API</b><small>JWT security · REST · STOMP WebSocket · JPA</small>
+<div class="mods"><span>Auth</span><span>Bookings</span><span>Availability</span><span>Blocked slots</span><span>Pricing</span><span>Promos</span><span>Payments</span><span>Refunds</span><span>Reschedule</span><span>Calendar</span><span>Courts</span><span>Venues</span><span>Customers</span><span>Reviews</span><span>Reports</span><span>Notifications</span><span>Settings</span></div></div>
+<div class="arrow" aria-hidden="true">→</div>
+<div class="col"><div class="node"><b>MySQL</b><small>Bookings, payments, pricing, users and roles</small></div><div class="node"><b>Integrations</b><small>Nucleus student check · email · WhatsApp</small></div></div>
+</div>
+<div class="nums"><div><b>24</b><span>API controllers</span></div><div><b>28</b><span>data models</span></div><div><b>2</b><span>client apps on one API</span></div><div><b>1</b><span>real-time channel</span></div></div>
+</div>
+<div class="tech" style="margin-top:18px"><span>React 19</span><span>Vite</span><span>Material UI</span><span>MUI X Charts</span><span>Recharts</span><span>React Native</span><span>Expo Router</span><span>TypeScript</span><span>NativeWind</span><span>Zustand</span><span>Spring Boot</span><span>Spring Security + JWT</span><span>Spring WebSocket</span><span>JPA / Hibernate</span><span>MySQL</span><span>Spring Mail</span></div>
+</article>
+</div>
+</section>
+
+
+<!-- PADEL MOBILE -->
+<section class="band dark" style="padding-block:0">
+<div class="wrap">
+<article class="case" id="padel-app">
+<div class="chead"><div>
+<div class="tags"><span class="hot">iOS and Android · React Native</span><span>Universal College Lahore</span><span>2026</span></div>
+<h3>Padel Court mobile app</h3>
+<p class="sum">The booking experience in your pocket. Players find a free slot, pay and manage their games in a few taps, and staff switch into an admin mode to run the courts from their phone. It runs on the same Spring Boot API as the website, so both always show the same live data.</p>
+</div></div>
+<div class="gal" data-gal>
+<div class="track phones" tabindex="0" aria-label="Padel Court app screens"><figure class="pw"><div class="ph"><div class="scr"><div class="isl"></div><div class="sb"><span>9:41</span><span>5G ▮▮</span></div><div class="ah"><div><b>UCL Padel</b><small>Good evening</small></div><div class="av">ZM</div></div><div class="bd"><div class="hc" style="background-image:url(app-hero.jpg)"><span>Premium<br>Padel Courts</span><i><em></em><em></em><em></em><em></em></i></div><div class="sec">Available Today <a href="#padel-app">See all</a></div><div class="chips"><span>6:00 PM</span><span>7:00 PM</span><span>9:00 PM</span><span>10:00 PM</span><span>11:00 PM</span></div><div class="sec">Our Courts</div><div class="crt"><div style="background-image:url(app-court.jpg)"></div><div><b>Court 1</b><small>Outdoor · floodlit</small><span class="pr">Book now</span></div></div><div class="crt"><div style="background-image:url(app-court2.jpg)"></div><div><b>Court 2</b><small>Outdoor · floodlit</small><span class="pr">Book now</span></div></div></div><div class="tb"><span class="on"><i></i>Home</span><span class=""><i></i>Courts</span><span class=""><i></i>Bookings</span><span class=""><i></i>Profile</span></div></div></div><figcaption>Home: hero carousel, today's free slots and the courts list.</figcaption></figure><figure class="pw"><div class="ph"><div class="scr"><div class="isl"></div><div class="sb"><span>9:41</span><span>5G ▮▮</span></div><div class="ah"><div><b>Court 1</b><small>Choose a date and slot</small></div><div class="av">ZM</div></div><div class="bd"><div class="dates"><span>Mon<b>14</b></span><span class="on">Tue<b>15</b></span><span>Wed<b>16</b></span><span>Thu<b>17</b></span><span>Fri<b>18</b></span></div><div class="sec">Pick a time</div><div class="slots"><span>5:00 PM</span><span class="bk">6:00 PM</span><span class="sel">7:00 PM</span><span>8:00 PM</span><span class="bk">9:00 PM</span><span>10:00 PM</span><span>11:00 PM</span><span>12:00 AM</span><span class="bk">1:00 AM</span></div><div class="lg"><span><i style="background:#d1fae5;border:1px solid #059669"></i>Free</span><span><i style="background:#e5e7eb"></i>Booked</span><span><i style="background:#059669"></i>Selected</span></div><div class="cardw"><div class="row"><span>Tue 15 · 7:00 PM</span><span>60 min</span></div><div class="row"><span>Live availability</span><span class="disc">Slot held</span></div></div><div class="cta2">Continue to checkout</div></div><div class="tb"><span class=""><i></i>Home</span><span class="on"><i></i>Courts</span><span class=""><i></i>Bookings</span><span class=""><i></i>Profile</span></div></div></div><figcaption>Booking: pick a date and a live time slot; taken slots are locked.</figcaption></figure><figure class="pw"><div class="ph"><div class="scr"><div class="isl"></div><div class="sb"><span>9:41</span><span>5G ▮▮</span></div><div class="ah"><div><b>Checkout</b><small>Review and pay</small></div><div class="av">ZM</div></div><div class="bd"><div class="cardw"><div class="row"><span>Court 1 · Tue 15</span><span>7:00 PM</span></div><div class="row"><span>Court fee</span><span>Rs 4,000</span></div><div class="row"><span>Promo</span><span class="disc">− Rs 400</span></div><div class="row t"><span>Total</span><span>Rs 3,600</span></div></div><div class="inp"><span>PADEL10</span><span class="ok">Applied</span></div><div class="sec">Payment method</div><div class="pm on"><i></i><div>Card payment<small>Pay securely in the app</small></div></div><div class="pm"><i></i><div>Bank transfer<small>Upload payment proof</small></div></div><div class="cta2">Pay and confirm</div></div><div class="tb"><span class=""><i></i>Home</span><span class=""><i></i>Courts</span><span class="on"><i></i>Bookings</span><span class=""><i></i>Profile</span></div></div></div><figcaption>Checkout: promo codes, card payment or bank transfer with proof upload.</figcaption></figure><figure class="pw"><div class="ph"><div class="scr"><div class="isl"></div><div class="sb"><span>9:41</span><span>5G ▮▮</span></div><div class="ah"><div><b>My bookings</b><small>Manage your games</small></div><div class="av">ZM</div></div><div class="bd"><div class="seg"><span class="on">Upcoming</span><span>Past</span></div><div class="bkc"><div class="top"><b>Court 1</b><span class="st1">Confirmed</span></div><small>Tue 15 · 7:00 – 8:00 PM</small><div class="acts"><span>Reschedule</span><span class="rd">Cancel</span></div></div><div class="bkc"><div class="top"><b>Court 2</b><span class="st2">Payment pending</span></div><small>Fri 18 · 10:00 – 11:00 PM</small><div class="acts"><span>Upload proof</span><span>Details</span></div></div><div class="bkc"><div class="top"><b>Court 1</b><span class="st1">Confirmed</span></div><small>Sun 20 · 9:00 – 10:00 PM</small><div class="acts"><span>Reschedule</span><span class="rd">Cancel</span></div></div></div><div class="tb"><span class=""><i></i>Home</span><span class=""><i></i>Courts</span><span class="on"><i></i>Bookings</span><span class=""><i></i>Profile</span></div></div></div><figcaption>My bookings: status at a glance, reschedule or cancel in one tap.</figcaption></figure><figure class="pw"><div class="ph"><div class="scr"><div class="isl"></div><div class="sb"><span>9:41</span><span>5G ▮▮</span></div><div class="ah"><div><b>Admin</b><small>Staff tools</small></div><div class="av">ZM</div></div><div class="bd"><div class="kp"><div><small>Bookings today</small><b>18</b></div><div><small>Occupancy</small><b>72%</b></div></div><div class="wk"><div>Walk-in booking<small>Book for a customer at the desk</small></div><span>+</span></div><div class="mn"><div><i></i>Calendar</div><div><i></i>Campus hours</div><div><i></i>Customers</div><div><i></i>Payments</div><div><i></i>Promos</div><div><i></i>Refunds</div><div><i></i>Role permissions</div></div></div><div class="tb"><span class=""><i></i>Dashboard</span><span class=""><i></i>Bookings</span><span class=""><i></i>Courts</span><span class="on"><i></i>More</span></div></div></div><figcaption>Admin mode: daily stats, walk-in bookings and every staff tool.</figcaption></figure></div>
+<div class="gnav"><div class="dots"></div><div class="gbtns"><button class="gbtn" type="button" data-prev aria-label="Previous screen">‹</button><button class="gbtn" type="button" data-next aria-label="Next screen">›</button></div></div>
+<p class="note" style="margin:10px 0 0">Screens recreated from the app's layouts, colours and images, with sample data.</p>
+</div>
+<div class="cbody" style="margin-top:30px;grid-template-columns:repeat(3,minmax(0,1fr))">
+<div class="detail"><div class="role"><b>My role</b>Built the whole app: navigation, screens, state, API and real-time integration, and the Android build.</div>
+<h4>Engineering</h4><ul><li>Expo Router file-based navigation with separate route groups for sign-in, players and admins</li><li>Zustand stores with session kept in AsyncStorage</li><li>Live updates over a STOMP WebSocket</li><li>NativeWind (Tailwind) styling and TypeScript throughout</li></ul></div>
+<div class="detail"><h4>For players</h4><ul><li>Sign up, sign in and password reset</li><li>Home with carousel, today's free slots, courts and reviews</li><li>Court detail, live slot booking and checkout</li><li>Card payment or bank transfer with proof upload, then confirmation</li><li>Booking history, details and rescheduling</li><li>Notifications, profile, privacy and in-app account deletion</li></ul></div>
+<div class="detail"><h4>For staff</h4><ul><li>Dashboard with the day's bookings</li><li>Bookings, booking details and court management</li><li>Walk-in bookings at the front desk</li><li>Calendar and campus opening hours</li><li>Customers, payments, promos, refunds and reviews</li><li>Role permissions and real-time notifications</li></ul></div>
+</div>
+<div class="tech" style="margin-top:18px"><span>React Native</span><span>Expo</span><span>Expo Router</span><span>TypeScript</span><span>NativeWind</span><span>Tailwind CSS</span><span>Zustand</span><span>AsyncStorage</span><span>Axios</span><span>STOMP WebSocket</span><span>Reanimated</span><span>Expo Image Picker</span></div>
+</article>
+</div>
+</section>
+
+<!-- PAKPLAS -->
+<section class="band alt" style="padding-block:0">
+<div class="wrap">
+<article class="case flip" id="pakplas">
+<div class="chead"><div>
+<div class="tags"><span class="hot">Live in production</span><span>Full stack · Next.js and Express</span><span>2026</span></div>
+<h3>PAKPLAS 2027 exhibition platform</h3>
+<p class="sum">The official website and management system for Pakistan's plastics and rubber trade expo. Visitors register online, exhibitors apply and track their stall booking, and organisers run the event, from hall layouts to invoices, in one admin panel.</p>
+</div><a class="live" href="https://pakplas-expo.com.pk"><i></i>Visit the live site</a></div>
+<div class="cbody">
+<div class="gal" data-gal>
+<div class="track" tabindex="0" aria-label="PAKPLAS screens">
+<figure class="slide"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>pakplas-expo.com.pk</span></div><img src="pakplas-home.jpg" alt="PAKPLAS 2027 home page with event countdown card" loading="lazy"></div><figcaption>Home page with a live countdown to the event and quick links to the floor plan and brochure.</figcaption></figure>
+<figure class="slide"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>pakplas-expo.com.pk/halls-status</span></div><img src="pakplas-halls.jpg" alt="Stall-wise hall status page with an interactive floor plan colour coded by booking status" loading="lazy"></div><figcaption>Interactive floor plan: every stall is colour-coded by status, with search, per-hall totals and booking details on hover.</figcaption></figure>
+<figure class="slide"><div class="frame"><div class="bar"><i></i><i></i><i></i><span>pakplas-expo.com.pk/visitor/register</span></div><img src="pakplas-register.jpg" alt="Multi-step visitor registration form" loading="lazy"></div><figcaption>Step-by-step visitor registration that issues a QR-code pass.</figcaption></figure>
+</div>
+<div class="gnav"><div class="dots"></div><div class="gbtns"><button class="gbtn" type="button" data-prev aria-label="Previous screen">‹</button><button class="gbtn" type="button" data-next aria-label="Next screen">›</button></div></div>
+</div>
+<div class="detail">
+<div class="role"><b>My role</b>Built the full stack: the Next.js website and portals, and the Express and Prisma backend, through to production deployment.</div>
+<h4>Public site and visitors</h4>
+<ul><li>Content pages: news, FAQs, history, product categories, why exhibit</li><li>Live hall status on an interactive floor plan</li><li>Visitor registration with QR-code passes</li></ul>
+<h4>Exhibitors</h4>
+<ul><li>Registration, login and online application</li><li>Quotations, application status, company logo and profile</li></ul>
+<h4>Organisers' admin panel</h4>
+<ul><li>Exhibitions, halls and stall management</li><li>Exhibitors, visitors, sponsors, media partners and team</li><li>Invoices and point of sale, news and achievements</li></ul>
+<h4>Backend</h4>
+<ul><li>JWT auth with hashed passwords and input validation</li><li>PDF generation with Puppeteer and automated emails</li><li>Image uploads and optimisation with Multer and Sharp</li></ul>
+</div>
+</div>
+<div class="tech" style="margin-top:18px"><span>Next.js 14</span><span>React 18</span><span>Tailwind CSS</span><span>Node.js</span><span>Express</span><span>Prisma</span><span>JWT</span><span>QR codes</span><span>Puppeteer</span><span>Nodemailer</span><span>Sharp</span></div>
+</article>
+</div>
+</section>
+
+<!-- UCL ADMIN -->
+<section class="band" style="padding-block:0">
+<div class="wrap">
+<article class="case" id="admin">
+<div class="chead"><div>
+<div class="tags"><span class="hot">In production · used daily</span><span>Universal College Lahore</span><span>2026</span></div>
+<h3>UCL Admin Portal modernization</h3>
+<p class="sum">The college's main administration system for attendance, HR, payroll, academics and reporting: a large, long-running React codebase. I moved a big share of it onto a modern stack without stopping the staff who use it every day, and kept shipping new modules alongside.</p>
+</div></div>
+<div class="cbody">
+<div>
+<div class="mig" aria-label="Before and after of the stack upgrade">
+<div class="mrow"><div class="old">Create React App<small>slow builds, legacy config</small></div><div class="to">→</div><div class="new">Vite<small>fast dev server and builds</small></div></div>
+<div class="mrow"><div class="old">Class components<small>lifecycle methods</small></div><div class="to">→</div><div class="new">Functional + Hooks<small>100+ components converted in batches</small></div></div>
+<div class="mrow"><div class="old">React 17 / 18</div><div class="to">→</div><div class="new">React 19</div></div>
+<div class="mrow"><div class="old">Material-UI v4</div><div class="to">→</div><div class="new">MUI v7</div></div>
+<div class="mrow"><div class="old">React Router v6</div><div class="to">→</div><div class="new">React Router v7</div></div>
+</div>
+<p class="note" style="margin-top:12px">Screens aren't shown because the portal holds real staff and student data.</p>
+</div>
+<div class="detail">
+<div class="role"><b>My role</b>Carried out a large share of the migration and build new modules and reports on the upgraded codebase.</div>
+<h4>Modules and features I built</h4>
+<ul><li>Gate attendance and gate access restrictions</li><li>Master attendance raw-data filtering</li><li>Employee payroll fixes and updates</li><li>Workflow manager dashboard cards</li><li>Redesigned sidebar navigation</li><li>Reports and forms with Excel export, PDF and print, including consolidated hourly sheets and student progress reports</li></ul>
+</div>
+</div>
+<div class="tech" style="margin-top:18px"><span>React 19</span><span>Vite</span><span>MUI v7</span><span>React Router v7</span><span>MUI X Data Grid</span><span>FullCalendar</span><span>ExcelJS</span><span>jsPDF</span><span>Spring Boot APIs</span></div>
+</article>
+</div>
+</section>
+
+<!-- LMS -->
+<section class="band alt" style="padding-block:0">
+<div class="wrap">
+<article class="case flip" id="lms">
+<div class="chead"><div>
+<div class="tags"><span class="hot">In production</span><span>Universal College Lahore</span><span>2026</span></div>
+<h3>LMS Student Portal</h3>
+<p class="sum">The portal students use for fees, complaints and tracking their progress. I upgraded it to React 19 in documented phases and built new student-facing features on top.</p>
+</div></div>
+<div class="cbody">
+<div class="art">
+<svg viewBox="0 0 640 360" role="img" aria-label="Illustration of the student portal with fee voucher, payment and complaints cards">
+<rect width="640" height="360" rx="14" fill="#fff"/>
+<rect width="640" height="56" rx="14" fill="#10223a"/><rect y="42" width="640" height="14" fill="#10223a"/>
+<text x="24" y="35" font-family="Outfit,sans-serif" font-size="17" font-weight="700" fill="#fff">Student portal</text>
+<rect x="24" y="76" width="284" height="150" rx="12" fill="#f1f7fc"/>
+<text x="42" y="104" font-family="Outfit,sans-serif" font-size="16" font-weight="700" fill="#10223a">Fee voucher</text>
+<rect x="42" y="118" width="150" height="10" rx="5" fill="#a9bbd0"/><rect x="42" y="138" width="110" height="10" rx="5" fill="#a9bbd0"/>
+<rect x="42" y="172" width="120" height="36" rx="18" fill="#ff7a1a"/><text x="102" y="195" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#10223a">Pay online</text>
+<rect x="332" y="76" width="284" height="150" rx="12" fill="#f1f7fc"/>
+<text x="350" y="104" font-family="Outfit,sans-serif" font-size="16" font-weight="700" fill="#10223a">Progress report</text>
+<g fill="#4fb3e8"><rect x="352" y="170" width="26" height="40" rx="4"/><rect x="388" y="150" width="26" height="60" rx="4"/><rect x="424" y="160" width="26" height="50" rx="4"/><rect x="460" y="132" width="26" height="78" rx="4"/></g><rect x="496" y="122" width="26" height="88" rx="4" fill="#ff7a1a"/>
+<rect x="24" y="244" width="592" height="92" rx="12" fill="#f1f7fc"/>
+<text x="42" y="272" font-family="Outfit,sans-serif" font-size="16" font-weight="700" fill="#10223a">Formal complaints</text>
+<rect x="42" y="286" width="380" height="32" rx="8" fill="#fff" stroke="#d5e5f2"/><rect x="438" y="286" width="160" height="32" rx="16" fill="#10223a"/><text x="518" y="307" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="600" fill="#fff">Submit</text>
+</svg>
+</div>
+<div class="detail">
+<div class="role"><b>My role</b>Led the React 19 upgrade and built new student features.</div>
+<h4>Upgrade</h4>
+<ul><li>Moved to React 19 in documented, tested phases</li><li>Migrated React Router v5 to v6 and Material-UI v4 to MUI v5 and later</li><li>Fixed rendering issues from the MUI Grid v2 and Data Grid changes</li></ul>
+<h4>Features I built</h4>
+<ul><li>Fee vouchers and online payment gateway integration</li><li>Formal complaints module</li><li>Student progress reports</li><li>Padel Court booking embedded inside the portal</li></ul>
+<p class="note">Illustration of the portal's main areas; real screens contain student data.</p>
+</div>
+</div>
+<div class="tech" style="margin-top:18px"><span>React 19</span><span>Redux</span><span>MUI</span><span>React Router v6</span><span>Highcharts</span><span>REST APIs</span></div>
+</article>
+</div>
+</section>
+
+<!-- NUCLEUS -->
+<section class="band" style="padding-block:0">
+<div class="wrap">
+<article class="case" id="nucleus">
+<div class="chead"><div>
+<div class="tags"><span class="hot">In production · current work</span><span>Flutter</span><span>Universal College Lahore</span></div>
+<h3>Nucleus mobile app</h3>
+<p class="sum">One Flutter app for the whole college: applicants apply and pay fees, students follow classes, attendance, exams and assignments, and teachers mark attendance, manage timetables and approve fees. I'm currently adding features and fixing issues in the live app.</p>
+</div></div>
+<div class="cbody">
+<div class="art">
+<svg viewBox="0 0 640 380" role="img" aria-label="Illustration of the Nucleus app showing applicant, student and teacher home screens">
+<g id="nphones"></g>
+</svg>
+</div>
+<div class="detail">
+<div class="role"><b>My role</b>Developing new features and debugging production issues.</div>
+<h4>Applicants</h4><ul><li>Admission application, registration and tuition fee payment</li></ul>
+<h4>Students</h4><ul><li>Classes, attendance, exams, assignments and progress reports</li><li>Fee payment and push notifications</li></ul>
+<h4>Teachers</h4><ul><li>Mark attendance, timetables, assignments and exams</li><li>Student lists, parent contacts, fee approvals and announcements</li></ul>
+</div>
+</div>
+<div class="tech" style="margin-top:18px"><span>Flutter</span><span>Dart</span><span>GetX</span><span>Dio</span><span>Firebase Messaging</span><span>Crashlytics</span></div>
+</article>
+</div>
+</section>
+</main>
+
+<section class="band alt" id="experience">
+<div class="wrap two">
+<div>
+<h2>Experience</h2>
+<p class="lead">Four years of hands-on React work, from client projects at a software house to college-wide systems.</p>
+<div class="tl" id="jobs"></div>
+</div>
+<div id="skills">
+<h2>Skills</h2>
+<p class="lead">The tools I use to ship across web, mobile and backend.</p>
+<div class="skills" id="sk"></div>
+<div class="aibox"><h3>AI-assisted development</h3><p>I use Claude and Claude Code daily to scaffold features, refactor, debug and review code before merge, and I own and test every change that ships.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band contact" id="contact">
+<div class="wrap">
+<div>
+<h2>Let's build something.</h2>
+<p>Open to remote roles, full-time or part-time, on React, Next.js, React Native or full-stack products. Comfortable working with US or European hours overlap.</p>
+</div>
+<div class="crow">
+<div class="item"><small>Email</small><b id="mail">zmuneer4@live.com</b><button class="btn copy" id="copyMail" type="button">Copy email</button></div>
+<a class="item" href="https://www.linkedin.com/in/szeeshanm"><small>LinkedIn</small><b>linkedin.com/in/szeeshanm</b></a>
+</div>
+</div>
+</section>
+
+<footer>Syed Zeeshan Muneer · Full Stack Developer · Lahore, Pakistan</footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// heatmap for admin illustration
+const heat=document.getElementById('heat');
+if(heat){const lv=[.2,.5,.9,.4,.7,.3,.8,.6,1,.5,.3,.7,.9,.4,.6,.2,.8,.5,.7,1,.4,.6,.3,.9,.5,.8,.4,.7];let s='';
+lv.forEach((v,i)=>{const x=458+(i%4)*38,y=142+Math.floor(i/4)*30;s+=`<rect x="${x}" y="${y}" width="32" height="24" rx="5" fill="${v>.85?'#ff7a1a':'#4fb3e8'}" opacity="${v>.85?1:(.25+v*.7).toFixed(2)}"/>`});heat.innerHTML=s}
+
+// phone helper
+const phone=(x,title,body)=>`<g transform="translate(${x} 10)"><rect width="190" height="360" rx="28" fill="#10223a"/><rect x="10" y="20" width="170" height="326" rx="18" fill="#fff"/><rect x="75" y="9" width="40" height="5" rx="2.5" fill="#2b4566"/><text x="24" y="50" font-family="Outfit,sans-serif" font-size="15" font-weight="700" fill="#10223a">${title}</text>${body}</g>`;
+const pc=document.getElementById('phones');
+if(pc){
+const courts=[0,1,2].map(i=>`<rect x="24" y="${66+i*72}" width="142" height="62" rx="10" fill="#f1f7fc"/><rect x="32" y="${74+i*72}" width="46" height="46" rx="8" fill="${i===1?'#ff7a1a':'#4fb3e8'}"/><rect x="86" y="${80+i*72}" width="66" height="8" rx="4" fill="#10223a"/><rect x="86" y="${96+i*72}" width="48" height="7" rx="3.5" fill="#a9bbd0"/>`).join('')+`<rect x="24" y="290" width="142" height="34" rx="17" fill="#10223a"/><text x="95" y="312" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#fff">See all courts</text>`;
+const checkout=`<rect x="24" y="66" width="142" height="96" rx="10" fill="#f1f7fc"/><rect x="34" y="80" width="90" height="8" rx="4" fill="#10223a"/><rect x="34" y="98" width="110" height="7" rx="3.5" fill="#a9bbd0"/><rect x="34" y="114" width="70" height="7" rx="3.5" fill="#a9bbd0"/><rect x="34" y="136" width="60" height="14" rx="4" fill="#4fb3e8"/><rect x="24" y="176" width="142" height="34" rx="8" fill="#fff" stroke="#d5e5f2"/><text x="36" y="197" font-family="Inter,sans-serif" font-size="11" fill="#4a5b72">Promo code</text><rect x="24" y="222" width="142" height="34" rx="8" fill="#fff" stroke="#d5e5f2"/><text x="36" y="243" font-family="Inter,sans-serif" font-size="11" fill="#4a5b72">Card payment</text><rect x="24" y="290" width="142" height="34" rx="17" fill="#ff7a1a"/><text x="95" y="312" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#10223a">Pay and book</text>`;
+const walkin=`<text x="24" y="72" font-family="Inter,sans-serif" font-size="11" fill="#4a5b72">Admin · walk-in</text>`+[0,1,2,3].map(i=>`<rect x="24" y="${86+i*44}" width="142" height="34" rx="8" fill="#f1f7fc"/><rect x="34" y="${98+i*44}" width="${[70,90,60,80][i]}" height="9" rx="4.5" fill="#a9bbd0"/>`).join('')+`<rect x="24" y="290" width="142" height="34" rx="17" fill="#10223a"/><text x="95" y="312" text-anchor="middle" font-family="Inter,sans-serif" font-size="12" font-weight="600" fill="#fff">Create booking</text>`;
+pc.innerHTML=phone(10,'Courts',courts)+phone(225,'Checkout',checkout)+phone(440,'New booking',walkin)}
+
+const np=document.getElementById('nphones');
+if(np){
+const tiles=(labels,hl)=>labels.map((l,i)=>`<rect x="${24+(i%2)*74}" y="${66+Math.floor(i/2)*78}" width="68" height="70" rx="12" fill="${i===hl?'#ff7a1a':'#f1f7fc'}"/><rect x="${34+(i%2)*74}" y="${78+Math.floor(i/2)*78}" width="22" height="22" rx="6" fill="${i===hl?'#10223a':'#4fb3e8'}"/><text x="${34+(i%2)*74}" y="${122+Math.floor(i/2)*78}" font-family="Inter,sans-serif" font-size="10.5" font-weight="600" fill="#10223a">${l}</text>`).join('');
+np.innerHTML=phone(10,'Applicant',tiles(['Apply','Fees','Profile','Status'],1))+phone(225,'Student',tiles(['Classes','Attendance','Exams','Assignments','Progress','Fees'],4))+phone(440,'Teacher',tiles(['Attendance','Timetable','Exams','Students','Approvals','Notices'],0))}
+
+// galleries
+document.querySelectorAll('[data-gal]').forEach(g=>{
+const tr=g.querySelector('.track'),sl=[...tr.children],dots=g.querySelector('.dots');
+dots.innerHTML=sl.map(()=>'<i></i>').join('');const ds=[...dots.children];
+const cur=()=>{let b=0,d=1e9;sl.forEach((x,i)=>{const v=Math.abs(x.offsetLeft-tr.offsetLeft-tr.scrollLeft);if(v<d){d=v;b=i}});return b};
+const go=i=>{i=(i+sl.length)%sl.length;tr.scrollTo({left:sl[i].offsetLeft-tr.offsetLeft,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})};
+const mark=()=>{const c=cur();ds.forEach((d,i)=>d.classList.toggle('on',i===c))};
+g.querySelector('[data-prev]').addEventListener('click',()=>go(cur()-1));
+g.querySelector('[data-next]').addEventListener('click',()=>go(cur()+1));
+tr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();go(cur()+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur()-1)}});
+tr.addEventListener('scroll',()=>requestAnimationFrame(mark),{passive:true});mark();
+});
+
+const jobs=[
+{w:'Dec 2025 – present',r:'Full Stack Developer',c:'Universal College Lahore',b:['Built the Padel Court platform end to end: Spring Boot API, React web app and React Native app','Modernize and extend the UCL Admin Portal and LMS Student Portal','Develop features and fix issues in the Nucleus Flutter app']},
+{w:'Jun 2023 – present',r:'Frontend Developer (part-time)',c:'Wangard Internationals Software House · remote',b:['Ongoing feature updates and fixes for client React.js applications']},
+{w:'Jul 2023 – Nov 2025',r:'E-commerce operations',c:'Self-employed',b:['Ran online stores on Amazon, eBay and TikTok Shop: sourcing, listings, pricing and customer service']},
+{w:'Jul 2021 – May 2023',r:'Frontend Developer',c:'Wangard Internationals Software House · Lahore',b:['Built responsive React and TypeScript apps for several clients at once','Reusable components with Material UI and Bootstrap, Firebase Authentication and REST API integration']}
+];
+document.getElementById('jobs').innerHTML=jobs.map(j=>`<div class="job"><div class="when">${esc(j.w)}</div><h3>${esc(j.r)}</h3><div class="co">${esc(j.c)}</div><ul>${j.b.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('');
+
+const skills=[
+['Frontend',['React 19','Next.js','TypeScript','JavaScript','HTML5','CSS3','Vite']],
+['Mobile',['React Native','Expo Router','NativeWind','Flutter (working knowledge)']],
+['UI and state',['Material UI v4 to v7','Tailwind CSS','Bootstrap','Redux','Zustand','Context API']],
+['Backend and data',['Spring Boot','Spring Security','JPA / Hibernate','Node.js','Express','Prisma','MySQL','REST','WebSocket','JWT']]
+];
+document.getElementById('sk').innerHTML=skills.map(([h,l])=>`<div class="sk"><h3>${esc(h)}</h3><div class="tech">${l.map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>`).join('');
+
+const btn=document.getElementById('copyMail');
+btn.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(document.getElementById('mail').textContent);btn.textContent='Copied'}catch(e){btn.textContent='Select the email above to copy'}setTimeout(()=>{btn.textContent='Copy email'},2500)});
+}
+</script>
+</body>
+</html>
